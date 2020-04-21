@@ -4,7 +4,7 @@ Welcome to the MeSS wiki!
 
 [[https://github.com/metagenlab/MeSS/blob/master/images/dag.svg|Example workflow]]
 
-The Metagenomic Snakemake Simulator (MeSS) is a pipeline designed to generate metagenomic mock communities from a set of genomes with user-defined, read proportions. MeSS can be broken down into two main steps: 
+The Metagenomic Sequence Simulator (MeSS) is a pipeline designed to generate metagenomic mock communities from a set of genomes with user-defined, read proportions. MeSS can be broken down into two main steps: 
 
 ### 1) Assemblies Download
 
