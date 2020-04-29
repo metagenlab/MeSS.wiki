@@ -36,3 +36,14 @@ By default, MeSS generates even distribution within one superkingdom, thus for 9
 To generate the metagenome fasta file, scripts are used to concatenate all reads into one fastq file while shuffling read order to avoid structure in the data.
 
 Finally, to visualize the metagenome's contents, Krona charts representing read proportions can be generated.
+
+Each rule are described in more details below.
+
+### a) Get read proportions
+
+The user can directly specify read precentages in the input table, however, if the user did not input read percentages for each TaxID, the rule's script will generate even read proportions for each superkingdom, as explained above. If the user assigns more than one genome for one TaxID, the script divides the read percentage by the number of required assemblies.
+At the end of the rule, a table with assembly informations and their corresponding read proportion to simulate is generated. 
+
+### b) Create read counts table 
+
+
