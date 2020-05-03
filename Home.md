@@ -46,4 +46,14 @@ At the end of the rule, a table with assembly informations and their correspondi
 
 ### b) Create read counts table 
 
+After assigning each genome a read percentage, the next step is to caculate the number of reads to simulate with art_illumina. For this, a script multiplies the percentages with the total number of reads to simulate from the config file. In addition, the workflow offers the user the possibility to generate multiple replicates of the same simulation run with slight read number variation. In fact, the read number for each replicate is pooled from a normal distribution with a mean (read number calculated previously) and standard deviation specified in the config file.
+At the end of this rule, a table is generated, containing assembly information and their corresponding read numbers.  
 
+### c) Decompress assemblies and merge contigs
+
+Gzipped assemblies are downloaded and then decompressed. Depending on the assembly quality, the genome can be fragmented, which will impact the read simulation process. In fact, art_illumina will simulate reads individually for each header and thus contig present in the fasta file. To avoid that, a script merging all contigs, seperated by 1000N into a single header  was written.
+
+### d) Generate reads  
+
+The rule generates either paired or single end reads depending on the parameter specified by the user in the config file.
+The rule takes as input the merged contig fasta files and the table with read counts generated previously and outputs fastq files. art_illumina's command line needs specific parameters such as sequencing technology error profile, read length, mean and standard deviation fragment length which can be modified in the config file.  
